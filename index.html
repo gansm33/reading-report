@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阅读报告 · 2025</title>
+<style>
+/* ===== Reset & Variables ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --bg: #fafaf7;
+  --bg-card: #ffffff;
+  --bg-warm: #f7f4ef;
+  --border: rgba(0,0,0,0.06);
+  --border-hover: rgba(0,0,0,0.1);
+  --text: #1c1c1e;
+  --text-secondary: #5c5c5e;
+  --text-tertiary: #8e8e93;
+  --accent: #b8956a;
+  --accent-light: #d4bc96;
+  --sage: #7d9a7e;
+  --sage-light: #e8efe8;
+  --rose: #c27b7b;
+  --rose-light: #f8efef;
+  --blue: #6b8a9e;
+  --blue-light: #eaf0f4;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.05);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.06);
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --font-serif: 'Georgia', 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', 'Cascadia Code', 'Menlo', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Container ===== */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== Hero ===== */
+.hero {
+  padding: 100px 24px 80px;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  max-width: 400px;
+  margin: 0 auto 48px;
+  line-height: 1.6;
+}
+
+.hero-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 10px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-stat-num {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.hero-stat-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ===== Section Header ===== */
+.section {
+  padding: 80px 0;
+}
+
+.section-header {
+  margin-bottom: 40px;
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.section-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 460px;
+}
+
+/* ===== Cards ===== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+}
+
+.card-grid { display: grid; gap: 14px; }
+.card-grid-2 { grid-template-columns: 1fr 1fr; }
+.card-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.card-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 640px) {
+  .card-grid-2, .card-grid-3, .card-grid-4 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 400px) {
+  .card-grid-2, .card-grid-3, .card-grid-4 { grid-template-columns: 1fr; }
+}
+
+/* ===== Stat Card ===== */
+.stat-card { text-align: center; padding: 24px 16px; }
+.stat-value {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.stat-value.accent { color: var(--accent); }
+.stat-value.sage { color: var(--sage); }
+.stat-value.rose { color: var(--rose); }
+.stat-value.blue { color: var(--blue); }
+.stat-label { font-size: 0.8rem; color: var(--text-tertiary); }
+
+/* ===== MBTI Card ===== */
+.mbti-card {
+  padding: 36px;
+}
+
+.mbti-main {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.mbti-badge {
+  font-family: var(--font-serif);
+  font-size: 3.2rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.mbti-info h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.mbti-info p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.mbti-dims { display: flex; flex-direction: column; gap: 0; }
+
+.mbti-dim {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.mbti-dim-letter {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.mbti-dim-letter.on { color: var(--accent); }
+.mbti-dim-letter.off { color: var(--text-tertiary); }
+
+.mbti-dim-track {
+  flex: 1;
+  height: 5px;
+  background: #f0ede6;
+  border-radius: 2.5px;
+  overflow: hidden;
+}
+
+.mbti-dim-fill {
+  height: 100%;
+  border-radius: 2.5px;
+  background: var(--accent);
+  transition: width 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.mbti-dim-desc {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  margin-left: 34px;
+  margin-top: -2px;
+  margin-bottom: 6px;
+}
+
+/* ===== Bar Chart ===== */
+.bar-list { display: flex; flex-direction: column; gap: 0; }
+
+.bar-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.bar-item:last-child { border-bottom: none; }
+
+.bar-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.bar-info { flex: 1; min-width: 0; }
+.bar-name { font-size: 0.9rem; font-weight: 600; }
+.bar-meta { font-size: 0.75rem; color: var(--text-tertiary); }
+
+.bar-track {
+  flex: 1;
+  height: 5px;
+  background: #f0ede6;
+  border-radius: 2.5px;
+  overflow: hidden;
+  max-width: 160px;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 2.5px;
+  transition: width 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.bar-value {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  text-align: right;
+  min-width: 46px;
+}
+
+@media (max-width: 500px) {
+  .bar-track { display: none; }
+}
+
+/* ===== Tags ===== */
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  transition: all 0.25s ease;
+  cursor: default;
+}
+
+.tag:hover {
+  border-color: var(--accent-light);
+  color: var(--accent);
+  background: #fdfaf5;
+}
+
+.tag.highlight {
+  background: #fdfaf5;
+  border-color: var(--accent-light);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ===== Quotes ===== */
+.quote-card {
+  padding: 32px 36px;
+  position: relative;
+}
+
+.quote-mark {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--accent-light);
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  opacity: 0.6;
+}
+
+.quote-text {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text);
+  margin-bottom: 16px;
+  padding-left: 8px;
+}
+
+.quote-source {
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
+  padding-left: 8px;
+}
+
+.quote-source span {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ===== Author Row ===== */
+.author-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.author-row:last-child { border-bottom: none; }
+
+.author-index {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.author-index.top1 { color: var(--accent); }
+.author-index.top2 { color: #a0a0a0; }
+.author-index.top3 { color: #c8976e; }
+
+.author-detail { flex: 1; min-width: 0; }
+.author-name { font-size: 0.95rem; font-weight: 600; }
+.author-books { font-size: 0.78rem; color: var(--text-tertiary); }
+
+.author-readtime {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+/* ===== Growth Table ===== */
+.growth-table {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.growth-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+  padding: 16px 24px;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.growth-row:last-child { border-bottom: none; }
+
+.growth-row.head {
+  background: var(--bg-warm);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  font-weight: 600;
+}
+
+.growth-label { font-weight: 600; }
+
+.growth-delta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.growth-delta.massive { color: var(--accent); background: #fdfaf5; padding: 2px 10px; border-radius: 100px; }
+.growth-delta.up { color: var(--sage); background: var(--sage-light); padding: 2px 10px; border-radius: 100px; }
+
+@media (max-width: 540px) {
+  .growth-row { grid-template-columns: 1fr 1fr; padding: 12px 16px; gap: 4px; }
+  .growth-row.head { display: none; }
+}
+
+/* ===== Suggestions ===== */
+.suggestion-list { display: flex; flex-direction: column; gap: 12px; }
+
+.suggestion-item {
+  display: flex;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: all 0.25s ease;
+}
+
+.suggestion-item:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+}
+
+.suggestion-num {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent-light);
+  flex-shrink: 0;
+  width: 28px;
+}
+
+.suggestion-content h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.suggestion-content p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ===== Divider ===== */
+.divider {
+  width: 40px;
+  height: 2px;
+  background: var(--border);
+  margin: 60px auto;
+  border-radius: 1px;
+}
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 60px 24px 80px;
+  color: var(--text-tertiary);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* ===== Scroll Reveal ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== SVG Chart ===== */
+.monthly-chart-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 20px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+  padding: 0 8px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.chart-caption-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.chart-caption-total {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+}
+
+#monthly-chart {
+  width: 100%;
+  height: auto;
+}
+
+/* ===== Donut Metrics ===== */
+.donut-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 500px) {
+  .donut-grid { grid-template-columns: 1fr; }
+}
+
+.donut-card {
+  text-align: center;
+  padding: 28px 20px;
+}
+
+.donut-card svg { width: 110px; height: 110px; margin-bottom: 12px; }
+.donut-value { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; margin-bottom: 2px; }
+.donut-label { font-size: 0.78rem; color: var(--text-tertiary); }
+
+/* ===== Utility ===== */
+.accent-text { color: var(--accent); }
+.sage-text { color: var(--sage); }
+.rose-text { color: var(--rose); }
+.blue-text { color: var(--blue); }
+.small { font-size: 0.8rem; }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <p class="hero-eyebrow">WeRead Annual Report</p>
+  <h1 class="hero-title">你的阅读年报</h1>
+  <p class="hero-subtitle">基于书架 837 本书、736 天阅读记录与 4,756 条笔记的系统回顾</p>
+  <div class="hero-stat">
+    <span class="hero-stat-num">2025</span>
+    <span class="hero-stat-label">· 475.6 小时 · 329 个阅读日</span>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- ===== SECTION 1: READING IDENTITY ===== -->
+<section class="section">
+  <div class="section-header">
+    <p class="section-eyebrow">Reading Identity</p>
+    <h2 class="section-title">阅读人格</h2>
+    <p class="section-desc">基于阅读内容、笔记模式和选书偏好的心理学映射</p>
+  </div>
+
+  <div class="card mbti-card reveal">
+    <div class="mbti-main">
+      <div class="mbti-badge">INFJ</div>
+      <div class="mbti-info">
+        <h3>提倡者 · The Advocate</h3>
+        <p>你不是在"看书"，你是在用书搭建一个关于"人应该如何生活"的私人哲学体系。</p>
+      </div>
+    </div>
+
+    <div class="mbti-dims">
+      <div class="mbti-dim">
+        <span class="mbti-dim-letter on">I</span>
+        <div class="mbti-dim-track"><div class="mbti-dim-fill" style="width:0%" data-width="88%"></div></div>
+        <span class="mbti-dim-letter off">E</span>
+      </div>
+      <div class="mbti-dim-desc">内向 — 阅读是内在对话，不是社交谈资</div>
+
+      <div class="mbti-dim">
+        <span class="mbti-dim-letter on">N</span>
+        <div class="mbti-dim-track"><div class="mbti-dim-fill" style="width:0%" data-width="92%"></div></div>
+        <span class="mbti-dim-letter off">S</span>
+      </div>
+      <div class="mbti-dim-desc">直觉 — 追抽象模式而非具体技能，热衷跨书建立意义网络</div>
+
+      <div class="mbti-dim">
+        <span class="mbti-dim-letter on">F</span>
+        <div class="mbti-dim-track"><div class="mbti-dim-fill" style="width:0%" data-width="78%"></div></div>
+        <span class="mbti-dim-letter off">T</span>
+      </div>
+      <div class="mbti-dim-desc">情感 — 价值观驱动选书，意义感优先于逻辑正确</div>
+
+      <div class="mbti-dim">
+        <span class="mbti-dim-letter on">J</span>
+        <div class="mbti-dim-track"><div class="mbti-dim-fill" style="width:0%" data-width="85%"></div></div>
+        <span class="mbti-dim-letter off">P</span>
+      </div>
+      <div class="mbti-dim-desc" style="margin-bottom:0">判断 — 系统化笔记、有方向的阅读演化、结构化自我分析</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 2: KEY STATS ===== -->
+<section class="section">
+  <div class="section-header">
+    <p class="section-eyebrow">By the Numbers</p>
+    <h2 class="section-title">2025，数字里的阅读</h2>
+  </div>
+
+  <div class="card-grid card-grid-4 reveal">
+    <div class="card stat-card"><div class="stat-value accent">475.6<span class="small">h</span></div><div class="stat-label">总阅读时长</div></div>
+    <div class="card stat-card"><div class="stat-value sage">329<span class="small">天</span></div><div class="stat-label">有效阅读日</div></div>
+    <div class="card stat-card"><div class="stat-value rose">312<span class="small">本</span></div><div class="stat-label">读过书籍</div></div>
+    <div class="card stat-card"><div class="stat-value blue">3,072<span class="small">条</span></div><div class="stat-label">笔记积累</div></div>
+  </div>
+
+  <div class="card-grid card-grid-3 reveal" style="margin-top:14px">
+    <div class="card stat-card"><div class="stat-value">162<span class="small">本</span></div><div class="stat-label">完整读完</div></div>
+    <div class="card stat-card"><div class="stat-value">78<span class="small">min</span></div><div class="stat-label">日均阅读</div></div>
+    <div class="card stat-card"><div class="stat-value">42<span class="small">%</span></div><div class="stat-label">开始即完成率</div></div>
+  </div>
+</section>
+
+<!-- ===== SECTION 3: READING THEMES ===== -->
+<section class="section">
+  <div class="section-header">
+    <p class="section-eyebrow">Reading Themes</p>
+    <h2 class="section-title">最常阅读主题</h2>
+    <p class="section-desc">按阅读时长排列 · 文学是你永恒的精神故乡</p>
+  </div>
+
+  <div class="card reveal" id="category-card">
+    <div class="bar-list"></div>
+  </div>
+</section>
+
+<!-- ===== SECTION 4: SPIRITUAL KEYWORDS ===== -->
+<section class="section">
+  <div class="section-header">
+    <p class="section-eyebrow">Spiritual Keywords</p>
+    <h2 class="section-title">精神关键词</h2>
+    <p class="section-desc">从你的笔记、划线和阅读主题中提炼的核心词汇</p>
+  </div>
+
+  <div class="reveal">
+    <div class="tag-cloud">
+      <span class="tag highlight">自我探索</span>
+      <span class="tag highlight">人生意义</span>
+      <span class="tag highlight">内心力量</span>
+      <span class="tag">自由</span>
+      <span class="tag highlight">深度关系</span>
+      <span class="tag">苦难与超越</span>
+      <span class="tag">勇气</span>
+      <span class="tag highlight">治愈</span>
+      <span class="tag">真实</span>
+      <span class="tag">独立思考</span>
+      <span class="tag">从容</span>
+      <span class="tag highlight">精神完整</span>
+      <span class="tag">闲散</span>
+      <span class="tag">被讨厌</span>
+      <span class="tag">不原谅</span>
+      <span class="tag">暗夜启明</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 5: GOLDEN QUOTES ===== -->
+<section class="section">
+  <div class="section-header">
+    <p class="section-eyebrow">Golden Quotes</p>
+    <h2 class="section-title">你的精神金句</h2>
+    <p class="section-desc">来自你阅读和笔记最多的几本书——这些句子可能在某个深夜击中过你</p>
+  </div>
+
+  <div class="reveal" style="display:flex;flex-direction:column;gap:14px;">
+    <div class="card quote-card">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">人虽然能够做他所想做的，但不能要他所想要的。</p>
+      <p class="quote-source">叔本华 · <span>《人生的智慧》</span>——你做了 117 条笔记</p>
+    </div>
+
+    <div class="card quote-card">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">工作的道德是奴隶的道德。现代世界不需要奴隶。</p>
+      <p class="quote-source">伯特兰·罗素 · <span>《赞美闲散》</span>——本月"思考最多"的书</p>
+    </div>
+
+    <div class="card quote-card">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">所谓的自由，就是被别人讨厌。</p>
+      <p class="quote-source">岸见一郎 / 古贺史健 · <span>《被讨厌的勇气》</span>——年度"笔记最多"的书</p>
+    </div>
+
+    <div class="card quote-card">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">暗夜里的文学，是启明，不是逃避。</p>
+      <p class="quote-source">黄晓丹 · <span>《九诗心》</span>——你做了 99 条笔记</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 6: READING TIME ===== -->
+<section class="section">
+  <div class="section-header">
+    <p class="section-eyebrow">Reading Rhythm</p>
+    <h2 class="section-title">阅读时间韵律</h2>
+    <p class="section-desc">2025 年月度分布 · 八月是你最沉浸的月份</p>
+  </div>
+
+  <div class="monthly-chart-wrap reveal">
+    <div class="chart-caption">
+      <span class="chart-caption-title">月度阅读时长</span>
+      <span class="chart-caption-total">总计 475.6 小时</span>
+    </div>
+    <svg id="monthly-chart" viewBox="0 0 660 220" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+</section>
+
+<!-- ===== SECTION 7: AUTHOR PREFERENCES ===== -->
+<section class="section">
+  <div class="section-header">
+    <p class="section-eyebrow">Author Affinities</p>
+    <h2 class="section-title">作者偏好</h2>
+    <p class="section-desc">按阅读时长和深度综合排序</p>
+  </div>
+
+  <div class="card reveal" id="author-card">
+    <div style="padding:4px 0"></div>
+  </div>
+</section>
+
+<!-- ===== SECTION 8: READING DEPTH ===== -->
+<section class="section">
+  <div class="section-header">
+    <p class="section-eyebrow">Reading Depth</p>
+    <h2 class="section-title">阅读深度诊断</h2>
+    <p class="section-desc">你的阅读不是浏览，是对话——但仍有精进空间</p>
+  </div>
+
+  <div class="donut-grid reveal">
+    <div class="card donut-card">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#f0ede6" stroke-width="9"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#b8956a" stroke-width="9" stroke-linecap="round"
+                stroke-dasharray="301.6" stroke-dashoffset="301.6" data-offset="175" class="donut"
+                transform="rotate(-90 60 60)"/>
+        <text x="60" y="56" text-anchor="middle" fill="#1c1c1e" font-family="Georgia,serif" font-size="20" font-weight="700">42%</text>
+        <text x="60" y="73" text-anchor="middle" fill="#8e8e93" font-size="10">开始即完成</text>
+      </svg>
+      <div class="donut-value">不到一半</div>
+      <div class="donut-label">敢于放弃也是一种理性</div>
+    </div>
+
+    <div class="card donut-card">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#f0ede6" stroke-width="9"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#7d9a7e" stroke-width="9" stroke-linecap="round"
+                stroke-dasharray="301.6" stroke-dashoffset="301.6" data-offset="30" class="donut"
+                transform="rotate(-90 60 60)"/>
+        <text x="60" y="56" text-anchor="middle" fill="#1c1c1e" font-family="Georgia,serif" font-size="20" font-weight="700">9:1</text>
+        <text x="60" y="73" text-anchor="middle" fill="#8e8e93" font-size="10">划线 : 想法</text>
+      </svg>
+      <div class="donut-value">想法输出可更多</div>
+      <div class="donut-label">划线丰富，深度反思稍欠</div>
+    </div>
+
+    <div class="card donut-card">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#f0ede6" stroke-width="9"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#6b8a9e" stroke-width="9" stroke-linecap="round"
+                stroke-dasharray="301.6" stroke-dashoffset="301.6" data-offset="48" class="donut"
+                transform="rotate(-90 60 60)"/>
+        <text x="60" y="56" text-anchor="middle" fill="#1c1c1e" font-family="Georgia,serif" font-size="20" font-weight="700">18.8</text>
+        <text x="60" y="73" text-anchor="middle" fill="#8e8e93" font-size="10">条/完读书</text>
+      </svg>
+      <div class="donut-value">笔记密度高</div>
+      <div class="donut-label">每本读完的书都留下了思考痕迹</div>
+    </div>
+
+    <div class="card donut-card">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#f0ede6" stroke-width="9"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#c27b7b" stroke-width="9" stroke-linecap="round"
+                stroke-dasharray="301.6" stroke-dashoffset="301.6" data-offset="244" class="donut"
+                transform="rotate(-90 60 60)"/>
+        <text x="60" y="56" text-anchor="middle" fill="#1c1c1e" font-family="Georgia,serif" font-size="20" font-weight="700">19%</text>
+        <text x="60" y="73" text-anchor="middle" fill="#8e8e93" font-size="10">书架完结率</text>
+      </svg>
+      <div class="donut-value">836 中 160 本读完</div>
+      <div class="donut-label">大量书籍是"想读"清单，等待时机</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 9: GROWTH TRAJECTORY ===== -->
+<section class="section">
+  <div class="section-header">
+    <p class="section-eyebrow">Growth Trajectory</p>
+    <h2 class="section-title">成长轨迹</h2>
+    <p class="section-desc">2024 → 2025 · 你的阅读量和深度都迎来了爆发式增长</p>
+  </div>
+
+  <div class="reveal">
+    <div class="growth-table">
+      <div class="growth-row head"><span>指标</span><span>2024</span><span>2025</span><span>变化</span></div>
+      <div class="growth-row"><span class="growth-label">阅读时长</span><span>58.2h</span><span>475.6h</span><span class="growth-delta massive">+717%</span></div>
+      <div class="growth-row"><span class="growth-label">阅读天数</span><span>118天</span><span>329天</span><span class="growth-delta up">+179%</span></div>
+      <div class="growth-row"><span class="growth-label">读过书籍</span><span>64本</span><span>312本</span><span class="growth-delta up">+388%</span></div>
+      <div class="growth-row"><span class="growth-label">完整读完</span><span>14本</span><span>162本</span><span class="growth-delta massive">+1057%</span></div>
+      <div class="growth-row"><span class="growth-label">笔记数量</span><span>134条</span><span>3,072条</span><span class="growth-delta massive">+2193%</span></div>
+      <div class="growth-row"><span class="growth-label">阅读方向</span><span>小说为主</span><span>文哲心多面</span><span class="growth-delta up">深度转型</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 10: GROWTH SUGGESTIONS ===== -->
+<section class="section">
+  <div class="section-header">
+    <p class="section-eyebrow">Growth Suggestions</p>
+    <h2 class="section-title">成长建议</h2>
+    <p class="section-desc">基于你的阅读模式和知识盲区，这些行动可能对你最有价值</p>
+  </div>
+
+  <div class="suggestion-list reveal">
+    <div class="suggestion-item">
+      <div class="suggestion-num">01</div>
+      <div class="suggestion-content">
+        <h4>提升想法密度，不只划线</h4>
+        <p>你当前的划线 : 想法比是 9:1。尝试每划 3 条线就写一句自己的想法——"我为什么被这句话击中？"这个简单的习惯会将阅读从输入升级为对话。</p>
+      </div>
+    </div>
+
+    <div class="suggestion-item">
+      <div class="suggestion-num">02</div>
+      <div class="suggestion-content">
+        <h4>尝试主题式深度阅读</h4>
+        <p>围绕一个哲学命题（如"自由""苦难""幸福"），同时读哲学原著 + 文学作品 + 心理学研究。你已经在无意中这么做了——把它变成有意识的方法。</p>
+      </div>
+    </div>
+
+    <div class="suggestion-item">
+      <div class="suggestion-num">03</div>
+      <div class="suggestion-content">
+        <h4>补充"外部视角"阅读</h4>
+        <p>你的书架高度集中于"人与自我"的向内探索。建议每年读 3—5 本经济学、科学技术史或世界史，平衡向内与向外的认知维度。</p>
+      </div>
+    </div>
+
+    <div class="suggestion-item">
+      <div class="suggestion-num">04</div>
+      <div class="suggestion-content">
+        <h4>定期回顾笔记，形成输出闭环</h4>
+        <p>每季度花 1 小时翻阅过去 3 个月的笔记，挑出 5 条最有启发的想法，写成一篇短文章或分享。阅读的终极价值不在"读过"，而在"改变过"。</p>
+      </div>
+    </div>
+
+    <div class="suggestion-item">
+      <div class="suggestion-num">05</div>
+      <div class="suggestion-content">
+        <h4>用批判性思维工具审视你的书单</h4>
+        <p>你的 INFJ 特质容易让你选择"认同你已有价值观"的书。刻意读一些挑战你核心假设的作品——真正的思想成长发生在不适区。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== OUTRO ===== -->
+<section style="text-align:center;padding:40px 0 80px;">
+  <p class="section-eyebrow" style="margin-bottom:12px;">Reading DNA</p>
+  <h2 class="section-title" style="margin-bottom:12px;">一个"意义建筑师"</h2>
+  <p style="color:var(--text-secondary);max-width:480px;margin:0 auto;font-size:0.95rem;line-height:1.8;">
+    你不为消遣而读，不为炫耀而读。<br>
+    你在文学、哲学与心理学的交汇处，<br>
+    搭建关于<b>「人应该如何生活」</b>的私人体系。<br><br>
+    从小说出发，走向抽象思辨，<br>
+    又在心理学中寻找落地的答案。
+  </p>
+  <div class="tag-cloud" style="justify-content:center;margin-top:24px;">
+    <span class="tag highlight">INFJ · 提倡者</span>
+    <span class="tag">文学 245.7h</span>
+    <span class="tag">心理 74.0h</span>
+    <span class="tag">个人成长 79.7h</span>
+    <span class="tag">18.8条笔记/书</span>
+    <span class="tag">8倍年增长</span>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">微信读书 · 年度阅读报告</div>
+  <div>数据来源：你的书架、阅读记录与笔记</div>
+  <div>分析范围：2024.1 — 2026.5</div>
+</footer>
+
+<script>
+// ===== SCROLL REVEAL =====
+(function() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+
+        // Trigger MBTI bar fills
+        entry.target.querySelectorAll('.mbti-dim-fill').forEach(bar => {
+          setTimeout(() => { bar.style.width = bar.dataset.width; }, 200);
+        });
+
+        // Trigger bar chart fills
+        entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+          setTimeout(() => { bar.style.width = bar.dataset.width; }, 300);
+        });
+
+        // Trigger donut animations
+        entry.target.querySelectorAll('.donut').forEach(d => {
+          d.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(0.22, 0.61, 0.36, 1)';
+          setTimeout(() => { d.style.strokeDashoffset = d.dataset.offset; }, 400);
+        });
+
+        // Trigger chart bar animations
+        entry.target.querySelectorAll('.chart-bar-rect').forEach(r => {
+          const targetY = parseFloat(r.dataset.targetY);
+          const targetH = parseFloat(r.dataset.targetH);
+          r.style.transition = 'all 0.9s cubic-bezier(0.22, 0.61, 0.36, 1)';
+          setTimeout(() => {
+            r.setAttribute('y', targetY);
+            r.setAttribute('height', targetH);
+          }, 300);
+        });
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Also observe the chart container for bar animations
+  const chartWrap = document.querySelector('.monthly-chart-wrap');
+  if (chartWrap) observer.observe(chartWrap);
+})();
+
+// ===== CATEGORY BARS =====
+(function() {
+  const categories = [
+    { name:'文学', icon:'📖', color:'#b8956a', bg:'#fdfaf5', hours:245.7, books:206, pct:31.4 },
+    { name:'影视原著', icon:'🎬', color:'#c27b7b', bg:'#f8efef', hours:134.0, books:40, pct:17.1 },
+    { name:'个人成长', icon:'🌱', color:'#7d9a7e', bg:'#e8efe8', hours:79.7, books:69, pct:10.2 },
+    { name:'心理', icon:'🧠', color:'#6b8a9e', bg:'#eaf0f4', hours:74.0, books:42, pct:9.4 },
+    { name:'女性小说', icon:'👩', color:'#c27b7b', bg:'#f8efef', hours:62.2, books:38, pct:7.9 },
+    { name:'纪实小说', icon:'📝', color:'#7d9a7e', bg:'#e8efe8', hours:44.1, books:22, pct:5.6 },
+    { name:'悬疑推理', icon:'🔍', color:'#8e8e93', bg:'#f0f0f2', hours:38.6, books:15, pct:4.9 },
+    { name:'社会小说', icon:'🏘️', color:'#b8956a', bg:'#fdfaf5', hours:29.5, books:19, pct:3.8 },
+  ];
+
+  const maxH = categories[0].hours;
+  const list = document.querySelector('#category-card .bar-list');
+
+  categories.forEach(cat => {
+    const barPct = (cat.hours / maxH * 100).toFixed(0);
+    list.innerHTML += `
+      <div class="bar-item">
+        <div class="bar-icon" style="background:${cat.bg};color:${cat.color}">${cat.icon}</div>
+        <div class="bar-info">
+          <div class="bar-name">${cat.name}</div>
+          <div class="bar-meta">${cat.books} 本书 · 占比 ${cat.pct}%</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:0%;background:${cat.color}" data-width="${barPct}%"></div></div>
+        <div class="bar-value">${cat.hours}h</div>
+      </div>
+    `;
+  });
+})();
+
+// ===== AUTHORS =====
+(function() {
+  const authors = [
+    { rank:1, name:'金庸', desc:'全集共36册，年度最长沉浸阅读', time:'17.8h', cls:'top1' },
+    { rank:2, name:'伊北', desc:'《六姊妹》——单次阅读 5 小时不释卷', time:'15.5h', cls:'top2' },
+    { rank:3, name:'兰晓龙', desc:'《士兵突击》——单日阅读最久记录', time:'11.9h', cls:'top3' },
+    { rank:4, name:'叶真中显', desc:'5 本书，日式社会派推理深度探索', time:'18.0h' },
+    { rank:5, name:'度阴山', desc:'《王阳明心学入门三步走》', time:'9.6h' },
+    { rank:6, name:'武志红', desc:'2 本书，心理学深度阅读', time:'10.6h' },
+    { rank:7, name:'《人物》杂志', desc:'22 篇深度人物特稿，持续关注', time:'10.1h' },
+    { rank:8, name:'玛格丽特·米切尔', desc:'《飘》——文学经典重读', time:'8.1h' },
+  ];
+
+  const container = document.querySelector('#author-card');
+  authors.forEach(a => {
+    container.innerHTML += `
+      <div class="author-row">
+        <span class="author-index ${a.cls||''}">${a.rank}</span>
+        <div class="author-detail">
+          <div class="author-name">${a.name}</div>
+          <div class="author-books">${a.desc}</div>
+        </div>
+        <span class="author-readtime">${a.time}</span>
+      </div>
+    `;
+  });
+})();
+
+// ===== MONTHLY CHART =====
+(function() {
+  const months = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  const data = [33.2, 52.5, 37.1, 57.3, 41.2, 31.6, 55.9, 72.5, 48.1, 12.1, 17.5, 16.5];
+  const maxVal = Math.max(...data);
+  const svg = document.getElementById('monthly-chart');
+  const W = 660, H = 220, padL = 36, padR = 12, padT = 14, padB = 32;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const barW = chartW / data.length * 0.55;
+  const gap = chartW / data.length;
+
+  // Horizontal grid lines
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + (chartH / 4) * i;
+    const val = Math.round(maxVal - (maxVal / 4) * i);
+    svg.innerHTML += `
+      <line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#f0ede6" stroke-width="1"/>
+      <text x="${padL-6}" y="${y+4}" text-anchor="end" fill="#8e8e93" font-size="10" font-family="SF Mono, JetBrains Mono, Menlo, monospace">${val}h</text>
+    `;
+  }
+
+  // Bars
+  data.forEach((val, i) => {
+    const barH = (val / maxVal) * chartH;
+    const x = padL + gap * i + (gap - barW) / 2;
+    const baseY = padT + chartH;
+    const targetY = baseY - barH;
+    const isPeak = val === maxVal;
+    const fill = isPeak ? '#b8956a' : '#d4bc96';
+
+    svg.innerHTML += `
+      <rect x="${x}" y="${baseY}" width="${barW}" height="0" fill="${fill}" rx="3"
+            data-target-y="${targetY}" data-target-h="${barH}" class="chart-bar-rect"/>
+      <text x="${x+barW/2}" y="${baseY+18}" text-anchor="middle" fill="#8e8e93"
+            font-size="10" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif">${months[i]}</text>
+    `;
+  });
+})();
+
+console.log('%c阅读报告已就绪 %c· %c向下滚动浏览',
+  'font-size:1.1em;font-weight:600;', '', 'color:#8e8e93');
+</script>
+</body>
+</html>
